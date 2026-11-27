@@ -1,0 +1,80 @@
+===== P12 Fri Oct 23 10:09:49 GMT 2026 =====
+--- 基线 ---
+[    0.674267] fsl_mc_bus 80c000000.fsl-mc: fsl-mc: MC boot completed with status 0x3f (continuing)
+[    0.674778] fsl_mc_bus 80c000000.fsl-mc: MC firmware version: 10.24.0
+              total        used        free      shared  buff/cache   available
+Mem:        6004128      243468     5661464       18672       99196     5618264
+HugePages_Total:       0
+dprc.1
+大页分配后: HugePages_Total:     512
+vfio 模块: 3
+--- 卸载 dpni.2/dpni.3 ---
+dpni.2 is destroyed
+dpni.3 is destroyed
+--- 动态 DPL (dpmac.3 dpmac.4) ---
+Usage: dmesg [-cr] [-n LEVEL] [-s SIZE]
+
+Print or control the kernel ring buffer
+
+	-c		Clear ring buffer after printing
+	-n LEVEL	Set console logging level
+	-s SIZE		Buffer size
+	-r		Print raw message buffer
+##################### Container [0;32m dprc.2 [0m is created ####################
+
+Container dprc.2 have following resources :=>
+
+ * 1 DPMCP
+ * 16 DPBP
+ * 8 DPCON
+ * 0 DPSECI
+ * 2 DPNI
+ * 34 DPIO
+ * 2 DPCI
+ * 2 DPDMAI
+ * 0 DPRTC
+
+
+######################### Configured Interfaces #########################
+
+Interface Name        Endpoint              Mac Address              
+==============        ========              ==================       
+dpni.2                dpmac.3               -Dynamic-                
+dpni.3                dpmac.4               -Dynamic-                
+
+--- dprc list ---
+dprc.1
+  dprc.2
+NEW=dprc.2
+--- testpmd txonly (port0=dpmac.3, 无链路) ---
+rc=0
+Port 0: 30:B9:30:00:00:06
+Port 1: 30:B9:30:00:00:05
+Port0 Link Up. speed 10000 Mbps- full-duplex
+Port1 Link Up. speed 10000 Mbps- full-duplex
+  TX-packets: 32             TX-dropped: 0             TX-total: 32
+  TX-packets: 32             TX-dropped: 0             TX-total: 32
+--- 运行期间的新内核日志（MC/SMMU）---
+[  820.285039] fsl-mc dpmcp.1: Adding to iommu group 2
+[  820.488388] fsl-mc dprc.2: DMA mask not set
+[  820.488468] fsl-mc dprc.2: Adding to iommu group 3
+[  830.138937] vfio-fsl-mc dprc.2: DEPRECATION: vfio-fsl-mc is deprecated and will be removed in a future kernel release
+[  830.173935] fsl-mc dpbp.19: Adding to iommu group 3
+[  830.173943] fsl-mc dpbp.19: VFIO_FSL_MC: Setting driver override for device in dprc dprc.2
+[  830.174116] fsl-mc dpbp.18: Adding to iommu group 3
+[  830.174121] fsl-mc dpbp.18: VFIO_FSL_MC: Setting driver override for device in dprc dprc.2
+[  830.174256] fsl-mc dpbp.17: Adding to iommu group 3
+[  830.174260] fsl-mc dpbp.17: VFIO_FSL_MC: Setting driver override for device in dprc dprc.2
+--- testpmd 内存信息 ---
+EAL: No available hugepages reported in hugepages-32768kB
+EAL: No available hugepages reported in hugepages-64kB
+EAL: No available hugepages reported in hugepages-1048576kB
+--- 清理 ---
+dprc.2 is destroyed
+--- 清理后 ---
+dprc.1
+HugePages_Total:     512
+dpni 数量: 2
+eth2             UP             192.168.120.141/24 2001:db8:200:0:32b9:30ff:fe00:0007/128 fe80::32b9:30ff:fe00:0007/64 
+eth3             UP             
+===== P12 END Fri Oct 23 10:10:08 GMT 2026 =====

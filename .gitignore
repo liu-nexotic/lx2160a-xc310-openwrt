@@ -1,0 +1,48 @@
+# =============================================================================
+# LX2160A / ZTE Neo XC310 OpenWrt 项目 .gitignore
+# 排除大体积构建归档、包含密码哈希/SSH密钥的固件镜像、原厂闭源BIOS二进制及私钥
+# =============================================================================
+
+# 1. 私钥、证书与本地私密配置
+*.key
+*.crt
+*.pem
+.private*
+*.local.*
+
+# 2. 31.8GB WSL2 OpenWrt 完整构建树归档（含日志与环境配置）
+from-winbuild/*.tar
+
+# 3. 固件镜像与根文件系统包（内含运行态 /etc/shadow、SSH 主机私钥等）
+firmware-v*/*.img
+firmware-v*/*.img.gz
+firmware-v*/*.tar.gz
+
+# 4. 原厂 QSPI Flash 16MB/64KB 固件转储与二进制补丁（含板卡唯一序列号/MAC及闭源固件）
+*.bin
+
+# 5. 大体积内核镜像、内核模块、APK 软件源与预编译二进制产物
+*.img
+*.ko
+*.apk
+*.adb
+repo/
+packages/**/*.tar.gz
+handoff-25G-lynx-backport/build-out/vmlinux*
+tools/vmlinux
+tools/xc310.dtb.gz
+tools/mtdwr
+tools/restool
+tools/taskset
+dpdk-p1/dpdk-testpmd-*
+dpdk-p1/tools/dpdk-testpmd-*
+dpdk-p1/tools/bash-*
+dpdk-p1/tools/restool-*
+pcie-ep/epcfg
+pcie-ep/dspi2_epld
+firmware-v6/xdp-tools/xdprelay
+
+# 6. 系统临时文件
+Thumbs.db
+Desktop.ini
+.DS_Store

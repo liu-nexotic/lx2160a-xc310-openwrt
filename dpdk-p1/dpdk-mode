@@ -1,0 +1,116 @@
+#!/bin/sh
+# dpdk-mode —— DPAA2 容器在「内核驱动」与「VFIO/DPDK」之间切换
+# 用法: dpdk-mode probe [lcores]
+#       dpdk-mode soak <分钟> [lcores]
+#       dpdk-mode restore
+#       dpdk-mode status
+# 所有断网操作在 setsid 子进程内执行，并带强制恢复看门狗；恢复后网络自动回来。
+LOG_DIR=/root/dpdk-logs
+TESTPMD=/usr/sbin/dpdk-testpmd
+MODDIR=/lib/modules/$(uname -r)
+SELF=/usr/sbin/dpdk-mode
+
+log() { echo "[$(date '+%F %T')] $*" >> "$LOG_DIR/current.log"; }
+
+mods_on() {
+  for m in vfio vfio_iommu_type1 vfio-fsl-mc; do
+    grep -q "^$m " /proc/modules || insmod "$MODDIR/$m.ko" 2>/dev/null
+  done
+}
+
+to_vfio() {
+  mods_on
+  echo 512 > /sys/kernel/mm/hugepages/hugepages-2048kB/nr_hugepages 2>/dev/null
+  grep -q hugetlbfs /proc/mounts || { mkdir -p /dev/hugepages; mount -t hugetlbfs nodev /dev/hugepages; }
+  log "unbind dprc.1 from fsl_mc_dprc"
+  echo dprc.1 > /sys/bus/fsl-mc/drivers/fsl_mc_dprc/unbind 2>/dev/null
+  sleep 2
+  log "bind dprc.1 to vfio-fsl-mc"
+  echo vfio-fsl-mc > /sys/bus/fsl-mc/devices/dprc.1/driver_override 2>/dev/null
+  echo dprc.1 > /sys/bus/fsl-mc/drivers/vfio-fsl-mc/bind 2>/dev/null
+  sleep 2
+  log "dprc driver=$(basename $(readlink /sys/bus/fsl-mc/devices/dprc.1/driver 2>/dev/null) 2>/dev/null)"
+}
+
+to_kernel() {
+  log "restore: unbind vfio"
+  echo dprc.1 > /sys/bus/fsl-mc/drivers/vfio-fsl-mc/unbind 2>/dev/null
+  sleep 1
+  echo "" > /sys/bus/fsl-mc/devices/dprc.1/driver_override 2>/dev/null
+  echo dprc.1 > /sys/bus/fsl-mc/drivers/fsl_mc_dprc/bind 2>/dev/null
+  sleep 3
+  log "restore done: $(ls /sys/bus/fsl-mc/devices/ | wc -l) devices, net=$(ls /sys/class/net/ | tr '\n' ' ')"
+}
+
+conf_ok() {
+  [ "$(basename $(readlink /sys/bus/fsl-mc/devices/dprc.1/driver 2>/dev/null) 2>/dev/null)" = "vfio-fsl-mc" ] &&
+  [ -e /dev/vfio/vfio ]
+}
+
+faults() { dmesg | grep -c 'Unhandled context fault'; }
+
+mkdir -p "$LOG_DIR"
+
+case "$1" in
+# ---------- 内部：后台执行体 ----------
+_bg_probe)
+  LC=$2
+  ulimit -l unlimited 2>/dev/null
+  ( sleep 120; log "WATCHDOG fired -> restore"; to_kernel ) & WD=$!
+  to_vfio
+  if ! conf_ok; then log "ABORT: vfio config failed"; kill $WD 2>/dev/null; to_kernel; exit 1; fi
+  F0=$(faults)
+  export DPRC=dprc.1
+  printf 'show port info all\nquit\n' | $TESTPMD -l "$LC" -m 1024 --iova-mode=va -- --total-num-mbufs=8192 -i > "$LOG_DIR/probe.out" 2>&1
+  log "probe exit=$? new_smmu_faults=$(( $(faults) - F0 ))"
+  kill $WD 2>/dev/null
+  to_kernel
+  log "probe finished -> reboot to restore netdev names/config"
+  sync; sleep 2; reboot
+  ;;
+
+_bg_soak)
+  MIN=$2; LC=$3
+  ulimit -l unlimited 2>/dev/null
+  ( sleep $((MIN*60+120)); log "WATCHDOG fired -> restore"; to_kernel ) & WD=$!
+  to_vfio
+  if ! conf_ok; then log "ABORT: vfio config failed"; kill $WD 2>/dev/null; to_kernel; exit 1; fi
+  F0=$(faults)
+  export DPRC=dprc.1
+  log "soak start: ${MIN}min lcores=$LC"
+  $TESTPMD -l "$LC" -m 1024 --iova-mode=va --portmask=0x0c \
+     -- --total-num-mbufs=8192 --auto-start --forward-mode=txonly --stats-period 60 \
+     > "$LOG_DIR/soak.out" 2>&1 & TP=$!
+  sleep $((MIN*60))
+  kill -INT $TP 2>/dev/null; sleep 3; kill -9 $TP 2>/dev/null
+  log "soak stop: new_smmu_faults=$(( $(faults) - F0 ))"
+  tail -12 "$LOG_DIR/soak.out" >> "$LOG_DIR/current.log" 2>/dev/null
+  kill $WD 2>/dev/null
+  to_kernel
+  log "soak finished -> reboot to restore netdev names/config"
+  sync; sleep 2; reboot
+  ;;
+
+# ---------- 对外命令 ----------
+probe)
+  LC=${2:-8-11}
+  setsid $SELF _bg_probe "$LC" </dev/null >/dev/null 2>&1 &
+  echo "probe started (lcores=$LC). 约 2 分钟后自动恢复网络。日志: $LOG_DIR/current.log"
+  ;;
+soak)
+  MIN=${2:-10}; LC=${3:-8-11}
+  setsid $SELF _bg_soak "$MIN" "$LC" </dev/null >/dev/null 2>&1 &
+  echo "soak started (${MIN}min, lcores=$LC). 结束后自动恢复网络。日志: $LOG_DIR/current.log"
+  ;;
+restore) log "manual restore"; to_kernel; log "reboot to restore netdev naming"; sync; sleep 2; reboot ;;
+status)
+  echo "dprc.1 driver : $(basename $(readlink /sys/bus/fsl-mc/devices/dprc.1/driver 2>/dev/null) 2>/dev/null || echo NONE)"
+  echo "net           : $(ls /sys/class/net/ | tr '\n' ' ')"
+  echo "fsl-mc devices: $(ls /sys/bus/fsl-mc/devices/ 2>/dev/null | wc -l)"
+  echo "hugepages     : $(grep HugePages_Total /proc/meminfo | awk '{print $2}') x 2MB"
+  echo "vfio modules  : $(lsmod | grep -c '^vfio')"
+  echo "testpmd       : $([ -x $TESTPMD ] && echo present || echo missing)"
+  ;;
+*)
+  echo "usage: $0 probe [lcores] | soak <minutes> [lcores] | restore | status"; exit 1 ;;
+esac

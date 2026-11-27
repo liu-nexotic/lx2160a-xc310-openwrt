@@ -1,0 +1,77 @@
+/dts-v1/;
+
+/ {
+
+	resources {
+
+		icid_pools {
+
+			icid_pool@1 {
+				num = <0x64>;
+				base_icid = <0x00>;
+			};
+		};
+	};
+
+	mc_general {
+
+		log {
+			mode = "LOG_MODE_ON";
+			level = "LOG_LEVEL_WARNING";
+		};
+
+		console {
+			mode = "CONSOLE_MODE_OFF";
+			uart_id = <0x04>;
+			level = "LOG_LEVEL_WARNING";
+		};
+	};
+
+	controllers {
+
+		qbman {
+			wq_ch_conversion = <0x20>;
+		};
+	};
+
+	board_info {
+
+		ports {
+
+			mac@3 {
+				link_type = "MAC_LINK_TYPE_FIXED";
+				enet_if = "DPMAC_ETH_IF_XFI";
+				pcs_autoneg = "off";
+				serdes_cfg = "sfi";
+			};
+
+			mac@4 {
+				link_type = "MAC_LINK_TYPE_FIXED";
+				enet_if = "DPMAC_ETH_IF_XFI";
+				pcs_autoneg = "off";
+			};
+
+			mac@5 {
+				link_type = "MAC_LINK_TYPE_PHY";
+				enet_if = "DPMAC_ETH_IF_XFI";
+				pcs_autoneg = "off";
+				serdes_cfg = "sfi";
+				fec_mode = "none";
+			};
+
+			mac@6 {
+				link_type = "MAC_LINK_TYPE_PHY";
+				enet_if = "DPMAC_ETH_IF_XFI";
+				pcs_autoneg = "off";
+				serdes_cfg = "sfi";
+				fec_mode = "none";
+			};
+
+			mac@12 {
+				link_type = "MAC_LINK_TYPE_PHY";
+				enet_if = "DPMAC_ETH_IF_SGMII";
+				pcs_autoneg = "on";
+			};
+		};
+	};
+};

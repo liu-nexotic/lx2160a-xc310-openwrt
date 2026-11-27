@@ -1,0 +1,12 @@
+#!/bin/sh
+# XC310 routing defaults (baked; runs after board.d generates lan=br-lan eth1-3 / wan=eth0)
+uci -q batch <<EOT
+set network.wan.proto='dhcp'
+del network.wan.ip6assign
+set network.lan.proto='static'
+set network.lan.ipaddr='100.1.0.1'
+set network.lan.netmask='255.255.255.0'
+set network.lan.ip6assign='0'
+EOT
+uci -q commit network
+exit 0

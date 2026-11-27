@@ -1,0 +1,9 @@
+#!/bin/sh
+# XC310: declare all 4 DPAA2 ports for LuCI port matrix (lan eth1-3 bridge, wan eth0)
+. /lib/functions/uci-defaults.sh
+
+board_config_update
+ucidef_set_interfaces_lan_wan "eth1 eth2 eth3" "eth0"
+board_config_flush
+
+exit 0

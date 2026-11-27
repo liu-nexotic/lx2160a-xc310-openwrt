@@ -1,0 +1,10 @@
+﻿
+Name                               Status      
+----                               ------      
+以太网 4                              Disconnected
+以太网 7                              Up          
+以太网 3                              Disconnected
+以太网 2                              Up          
+vEthernet (WSL (Hyper-V firewall)) Up          
+
+

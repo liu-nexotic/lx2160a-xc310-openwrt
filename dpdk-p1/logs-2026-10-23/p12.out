@@ -1,0 +1,95 @@
+EAL: Detected 16 lcore(s)
+EAL: Detected 1 NUMA nodes
+EAL: Multi-process socket /var/run/dpdk/rte/mp_socket
+fslmc: Skipping invalid device (power)
+fslmc: Skipping invalid device (vfio-dev)
+EAL: Selected IOVA mode 'PA'
+EAL: No available hugepages reported in hugepages-32768kB
+EAL: No available hugepages reported in hugepages-64kB
+EAL: No available hugepages reported in hugepages-1048576kB
+EAL: Probing VFIO support...
+EAL: VFIO support initialized
+FSLMC-SCRATCH: iova=0x6000000 size=0x800000 vaddr=0xffff82a00000 -> Invalid argument
+DPAA2-PMD: dpni.2 options=0x310 conf_mode=0 (get=0)
+DPAA2-PMD: dpni.2 set conf_disable -> 0
+PMD: dpni.2: netdev created
+DPAA2-PMD: dpni.3 options=0x310 conf_mode=0 (get=0)
+DPAA2-PMD: dpni.3 set conf_disable -> 0
+PMD: dpni.3: netdev created
+previous number of forwarding ports 2 - changed to number of configured ports 1
+nb segments per TX packets=1 >= nb_txd=0 - ignored
+Ports to start sending a burst of packets first
+Warning: lsc_interrupt needs to be off when  using tx_first. Disabling.
+testpmd: create a new mbuf pool <mbuf_pool_socket_0>: n=8192, size=2176, socket=0
+testpmd: preferred mempool ops selected: dpaa2
+
+Warning! port-topology=paired and odd forward ports number, the last port will pair with itself.
+
+Configuring Port 0 (socket 0)
+Port 0: 30:B9:30:00:00:06
+Configuring Port 1 (socket 0)
+Port 1: 30:B9:30:00:00:05
+Checking link statuses...
+Port0 Link Up. speed 10000 Mbps- full-duplex
+Port1 Link Up. speed 10000 Mbps- full-duplex
+Done
+No commandline core given, start packet forwarding
+io packet forwarding - ports=1 - cores=1 - streams=1 - NUMA support enabled, MP allocation mode: native
+Logical Core 9 (socket 0) forwards packets on 1 streams:
+  RX P=0/Q=0 (socket 0) -> TX P=0/Q=0 (socket 0) peer=02:00:00:00:00:00
+
+  io packet forwarding packets/burst=32
+  nb forwarding cores=1 - nb forwarding ports=1
+  port 0: RX queue number: 1 Tx queue number: 1
+    Rx offloads=0x0 Tx offloads=0x10000
+    RX queue: 0
+      RX desc=512 - RX free threshold=0
+      RX threshold registers: pthresh=0 hthresh=0  wthresh=0
+      RX Offloads=0x0
+    TX queue: 0
+      TX desc=512 - TX free threshold=0
+      TX threshold registers: pthresh=0 hthresh=0  wthresh=0
+      TX offloads=0x10000 - TX RS bit threshold=0
+  port 1: RX queue number: 1 Tx queue number: 1
+    Rx offloads=0x0 Tx offloads=0x10000
+    RX queue: 0
+      RX desc=512 - RX free threshold=0
+      RX threshold registers: pthresh=0 hthresh=0  wthresh=0
+      RX Offloads=0x0
+    TX queue: 0
+      TX desc=512 - TX free threshold=0
+      TX threshold registers: pthresh=0 hthresh=0  wthresh=0
+      TX offloads=0x10000 - TX RS bit threshold=0
+Press enter to exit
+Telling cores to stop...
+Waiting for lcores to finish...
+
+  ---------------------- Forward statistics for port 0  ----------------------
+  RX-packets: 0              RX-dropped: 0             RX-total: 0
+  TX-packets: 32             TX-dropped: 0             TX-total: 32
+  ----------------------------------------------------------------------------
+
+  +++++++++++++++ Accumulated forward statistics for all ports+++++++++++++++
+  RX-packets: 0              RX-dropped: 0             RX-total: 0
+  TX-packets: 32             TX-dropped: 0             TX-total: 32
+  ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+Done.
+
+Stopping port 0...
+Stopping ports...
+Done
+
+Stopping port 1...
+Stopping ports...
+Done
+
+Shutting down port 0...
+Closing ports...
+Done
+
+Shutting down port 1...
+Closing ports...
+Done
+
+Bye...

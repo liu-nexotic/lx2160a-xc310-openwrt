@@ -1,0 +1,42 @@
+[23:31:51] === soak start: 30 min, 1514B, count=1400000000 ===
+[23:31:51] board:  15:31:51 up  1:33,  load average: 0.29, 0.18, 0.12 16 278920 
+attached
+[23:31:52] pktgen started
+[23:32:52] t=60s sent=48707058 recv=48749153 usb=18 load=2.01
+[23:33:53] t=120s sent=97483181 recv=97531405 usb=18 load=2.61
+[23:34:53] t=180s sent=146253360 recv=146302685 usb=18 load=2.60
+[23:35:53] t=240s sent=195025794 recv=195079671 usb=18 load=2.77
+[23:36:53] t=300s sent=243798043 recv=243851716 usb=18 load=2.98
+[23:37:53] t=360s sent=292571502 recv=292624754 usb=18 load=3.02
+[23:38:53] t=420s sent=341343262 recv=341396420 usb=18 load=3.01
+[23:39:53] t=480s sent=390115475 recv=390170904 usb=10 load=2.45
+[23:40:53] t=540s sent=438887558 recv=438943242 usb=10 load=1.53
+[23:41:53] t=600s sent=487659826 recv=487715184 usb=10 load=1.26
+[23:42:53] t=660s sent=536432795 recv=536487955 usb=10 load=1.09
+[23:43:53] t=720s sent=585204266 recv=585259157 usb=10 load=1.03
+[23:44:53] t=780s sent=633978036 recv=634032660 usb=10 load=1.01
+[23:45:53] t=840s sent=682751061 recv=682805720 usb=10 load=1.05
+[23:46:53] t=900s sent=731524217 recv=731578567 usb=10 load=1.02
+[23:47:53] t=960s sent=780297465 recv=780351534 usb=10 load=1.00
+[23:48:53] t=1020s sent=829070896 recv=829124703 usb=10 load=1.00
+[23:49:53] t=1080s sent=877844446 recv=877897821 usb=10 load=1.00
+[23:50:53] t=1140s sent=926617229 recv=926670701 usb=10 load=1.00
+[23:51:53] t=1200s sent=975389923 recv=975443106 usb=10 load=1.00
+[23:52:53] t=1260s sent=1024162919 recv=1024215669 usb=10 load=1.00
+[23:53:53] t=1320s sent=1072935741 recv=1072988359 usb=10 load=1.00
+[23:54:53] t=1380s sent=1121708880 recv=1121761205 usb=10 load=1.00
+[23:55:53] t=1440s sent=1170482051 recv=1170534370 usb=10 load=1.00
+[23:56:53] t=1500s sent=1219255376 recv=1219307392 usb=10 load=1.03
+[23:57:53] t=1560s sent=1268028466 recv=1268080152 usb=10 load=1.06
+[23:58:53] t=1620s sent=1316801570 recv=1316852995 usb=10 load=1.02
+[23:59:53] t=1680s sent=1365573983 recv=1365625216 usb=10 load=1.00
+[00:00:53] t=1740s sent=1400000104 recv=1400062583 usb=10 load=0.72
+[00:01:53] t=1800s sent=1400000104 recv=1400063434 usb=10 load=0.68
+[00:01:55] pktgen stopped: sent=1400000104 recv=1400063444
+board eth3_rx=1400000199 eth2_tx=1400000218 nobuffer_delta=0
+eth3_rxdrop=140 eth2_txdrop=4
+uptime=7560.16 load=0.12 0.13 0.09
+[ 7546.515428] br-lan: port 1(eth3) entered forwarding state
+[ 7546.589620] br-lan: left allmulticast mode
+[ 7546.759146] br-lan: entered allmulticast mode
+[00:04:35] === soak done ===

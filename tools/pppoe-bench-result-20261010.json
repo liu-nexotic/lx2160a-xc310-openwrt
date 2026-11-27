@@ -1,0 +1,16 @@
+{
+ "tool":"pppoe-bench/1.0","board":"XC310-LX2160A","ts":"20261010-120543",
+ "iface":"eth0","user":"bench","server":"10.99.0.1","duration_s":12,"parallel":4,
+ "session":{"setup_ms":10,"mtu":1492,"local_ip":"10.99.0.100","reconnect_avg_ms":7,"reconnect_ok":3},
+ "pppoe_gbps":{
+   "tcp1_up":1.87,"tcp1_down":2.09,
+   "tcp4_up":2.61,"tcp4_down":6.85,
+   "udp512_up":0.472},
+ "pppoe_cpu_pct":{
+   "tcp1_up":13.3,"tcp1_down":15.7,
+   "tcp4_up":41.7,"tcp4_down":40.3},
+ "udp_loss_pct":0.016,
+ "raw_baseline_gbps":{
+   tcp1_up:4.67,tcp4_up:9.41,tcp4_down:7.78},
+ "score_pppoe":4858
+}

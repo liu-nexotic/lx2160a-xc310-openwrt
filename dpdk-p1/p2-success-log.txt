@@ -1,0 +1,334 @@
+============ P2H Wed Oct 21 11:39:03 GMT 2026 ============
+HugePages_Total:     512
+HugePages_Free:      512
+--- testpmd (hugepages, 1G) ---
+EAL: Detected 16 lcore(s)
+EAL: Detected 1 NUMA nodes
+EAL: Detected static linkage of DPDK
+EAL: Multi-process socket /var/run/dpdk/rte/mp_socket
+fslmc: Skipping invalid device (power)
+fslmc: Skipping invalid device (vfio-dev)
+EAL: rte_mem_virt2phy(): cannot open /proc/self/pagemap: No such file or directory
+EAL: Selected IOVA mode 'VA'
+EAL: No available hugepages reported in hugepages-32768kB
+EAL: No available hugepages reported in hugepages-64kB
+EAL: No available hugepages reported in hugepages-1048576kB
+EAL: Probing VFIO support...
+EAL: VFIO support initialized
+PMD: dpni.0: netdev created
+PMD: dpni.1: netdev created
+PMD: dpni.2: netdev created
+PMD: dpni.3: netdev created
+EAL: No legacy callbacks, legacy socket not created
+Interactive-mode selected
+testpmd: create a new mbuf pool <mb_pool_0>: n=8192, size=2176, socket=0
+testpmd: preferred mempool ops selected: dpaa2
+Configuring Port 0 (socket 0)
+Port 0: 30:B9:30:00:00:08
+Configuring Port 1 (socket 0)
+Port 1: 30:B9:30:00:00:07
+Configuring Port 2 (socket 0)
+Port 2: 30:B9:30:00:00:06
+Configuring Port 3 (socket 0)
+Port 3: 30:B9:30:00:00:05
+Checking link statuses...
+testpmd> show port info all
+Done
+
+********************* Infos for port 0  *********************
+MAC address: 30:B9:30:00:00:08
+Device name: dpni.0
+Driver name: net_dpaa2
+Firmware-version: 87361120-10.24.0
+Connect to socket: 0
+memory allocation on the socket: 0
+Link status: up
+Link speed: 10 Gbps
+Link duplex: half-duplex
+MTU: 1500
+Promiscuous mode: enabled
+Allmulticast mode: disabled
+Maximum number of MAC addresses: 16
+Maximum number of MAC addresses of hash filtering: 0
+VLAN offload: 
+  strip off, filter off, extend off, qinq strip off
+Supported RSS offload flow types:
+  ipv4
+  ipv4-frag
+  ipv4-tcp
+  ipv4-udp
+  ipv4-sctp
+  ipv4-other
+  ipv6
+  ipv6-frag
+  ipv6-tcp
+  ipv6-udp
+  ipv6-sctp
+  ipv6-other
+  l2-payload
+  ipv6-ex
+  ipv6-tcp-ex
+  ipv6-udp-ex
+Minimum size of RX buffer: 512
+Maximum configurable length of RX packet: 10240
+Maximum configurable size of LRO aggregated packet: 0
+Maximum number of VMDq pools: 16
+Current number of RX queues: 1
+Max possible RX queues: 8
+Max possible number of RXDs per queue: 65535
+Min possible number of RXDs per queue: 0
+RXDs number alignment: 1
+Current number of TX queues: 1
+Max possible TX queues: 1
+Max possible number of TXDs per queue: 65535
+Min possible number of TXDs per queue: 0
+TXDs number alignment: 1
+Max segment number per packet: 65535
+Max segment number per MTU/TSO: 65535
+
+********************* Infos for port 1  *********************
+MAC address: 30:B9:30:00:00:07
+Device name: dpni.1
+Driver name: net_dpaa2
+Firmware-version: 87361120-10.24.0
+Connect to socket: 0
+memory allocation on the socket: 0
+Link status: up
+Link speed: 10 Gbps
+Link duplex: half-duplex
+MTU: 1500
+Promiscuous mode: enabled
+Allmulticast mode: disabled
+Maximum number of MAC addresses: 16
+Maximum number of MAC addresses of hash filtering: 0
+VLAN offload: 
+  strip off, filter off, extend off, qinq strip off
+Supported RSS offload flow types:
+  ipv4
+  ipv4-frag
+  ipv4-tcp
+  ipv4-udp
+  ipv4-sctp
+  ipv4-other
+  ipv6
+  ipv6-frag
+  ipv6-tcp
+  ipv6-udp
+  ipv6-sctp
+  ipv6-other
+  l2-payload
+  ipv6-ex
+  ipv6-tcp-ex
+  ipv6-udp-ex
+Minimum size of RX buffer: 512
+Maximum configurable length of RX packet: 10240
+Maximum configurable size of LRO aggregated packet: 0
+Maximum number of VMDq pools: 16
+Current number of RX queues: 1
+Max possible RX queues: 8
+Max possible number of RXDs per queue: 65535
+Min possible number of RXDs per queue: 0
+RXDs number alignment: 1
+Current number of TX queues: 1
+Max possible TX queues: 1
+Max possible number of TXDs per queue: 65535
+Min possible number of TXDs per queue: 0
+TXDs number alignment: 1
+Max segment number per packet: 65535
+Max segment number per MTU/TSO: 65535
+
+********************* Infos for port 2  *********************
+MAC address: 30:B9:30:00:00:06
+Device name: dpni.2
+Driver name: net_dpaa2
+Firmware-version: 87361120-10.24.0
+Connect to socket: 0
+memory allocation on the socket: 0
+Link status: down
+Link speed: None
+Link duplex: half-duplex
+MTU: 1500
+Promiscuous mode: enabled
+Allmulticast mode: disabled
+Maximum number of MAC addresses: 16
+Maximum number of MAC addresses of hash filtering: 0
+VLAN offload: 
+  strip off, filter off, extend off, qinq strip off
+Supported RSS offload flow types:
+  ipv4
+  ipv4-frag
+  ipv4-tcp
+  ipv4-udp
+  ipv4-sctp
+  ipv4-other
+  ipv6
+  ipv6-frag
+  ipv6-tcp
+  ipv6-udp
+  ipv6-sctp
+  ipv6-other
+  l2-payload
+  ipv6-ex
+  ipv6-tcp-ex
+  ipv6-udp-ex
+Minimum size of RX buffer: 512
+Maximum configurable length of RX packet: 10240
+Maximum configurable size of LRO aggregated packet: 0
+Maximum number of VMDq pools: 16
+Current number of RX queues: 1
+Max possible RX queues: 8
+Max possible number of RXDs per queue: 65535
+Min possible number of RXDs per queue: 0
+RXDs number alignment: 1
+Current number of TX queues: 1
+Max possible TX queues: 1
+Max possible number of TXDs per queue: 65535
+Min possible number of TXDs per queue: 0
+TXDs number alignment: 1
+Max segment number per packet: 65535
+Max segment number per MTU/TSO: 65535
+
+********************* Infos for port 3  *********************
+MAC address: 30:B9:30:00:00:05
+Device name: dpni.3
+Driver name: net_dpaa2
+Firmware-version: 87361120-10.24.0
+Connect to socket: 0
+memory allocation on the socket: 0
+Link status: down
+Link speed: None
+Link duplex: half-duplex
+MTU: 1500
+Promiscuous mode: enabled
+Allmulticast mode: disabled
+Maximum number of MAC addresses: 16
+Maximum number of MAC addresses of hash filtering: 0
+VLAN offload: 
+  strip off, filter off, extend off, qinq strip off
+Supported RSS offload flow types:
+  ipv4
+  ipv4-frag
+  ipv4-tcp
+  ipv4-udp
+  ipv4-sctp
+  ipv4-other
+  ipv6
+  ipv6-frag
+  ipv6-tcp
+  ipv6-udp
+  ipv6-sctp
+  ipv6-other
+  l2-payload
+  ipv6-ex
+  ipv6-tcp-ex
+  ipv6-udp-ex
+Minimum size of RX buffer: 512
+Maximum configurable length of RX packet: 10240
+Maximum configurable size of LRO aggregated packet: 0
+Maximum number of VMDq pools: 16
+Current number of RX queues: 1
+Max possible RX queues: 8
+Max possible number of RXDs per queue: 65535
+Min possible number of RXDs per queue: 0
+RXDs number alignment: 1
+Current number of TX queues: 1
+Max possible TX queues: 1
+Max possible number of TXDs per queue: 65535
+Min possible number of TXDs per queue: 0
+TXDs number alignment: 1
+Max segment number per packet: testpmd> show port stats all
+65535
+Max segment number per MTU/TSO: 65535
+
+  ######################## NIC statistics for port 0  ########################
+  RX-packets: 1          RX-missed: 0          RX-bytes:  80
+  RX-errors: 0
+  RX-nombuf:  0         
+  TX-packets: 0          TX-errors: 0          TX-bytes:  0
+
+  Throughput (since last show)
+  Rx-pps:            0          Rx-bps:            0
+  Tx-pps:            0          Tx-bps:            0
+  ############################################################################
+
+  ######################## NIC statistics for port 1  ########################
+  RX-packets: 1          RX-missed: 0          RX-bytes:  60
+  RX-errors: 0
+  RX-nombuf:  0         
+  TX-packets: 0          TX-errors: 0          TX-bytes:  0
+
+  Throughput (since last show)
+  Rx-pps:            0          Rx-bps:            0
+  Tx-pps:            0          Tx-bps:            0
+  ############################################################################
+
+  ######################## NIC statistics for port 2  ########################testpmd> quit
+
+  RX-packets: 0          RX-missed: 0          RX-bytes:  0
+  RX-errors: 0
+  RX-nombuf:  0         
+  TX-packets: 0          TX-errors: 0          TX-bytes:  0
+
+  Throughput (since last show)
+  Rx-pps:            0          Rx-bps:            0
+  Tx-pps:            0          Tx-bps:            0
+  ############################################################################
+
+  ######################## NIC statistics for port 3  ########################
+  RX-packets: 0          RX-missed: 0          RX-bytes:  0
+  RX-errors: 0
+  RX-nombuf:  0         
+  TX-packets: 0          TX-errors: 0          TX-bytes:  0
+
+  Throughput (since last show)
+  Rx-pps:            0          Rx-bps:            0
+  Tx-pps:            0          Tx-bps:            0
+  ############################################################################
+
+Stopping port 0...
+Stopping ports...
+Done
+
+Stopping port 1...
+Stopping ports...
+Done
+
+Stopping port 2...
+Stopping ports...
+Done
+
+Stopping port 3...
+Stopping ports...
+Done
+
+Shutting down port 0...
+Closing ports...
+Port 0 is closed
+Done
+
+Shutting down port 1...
+Closing ports...
+Port 1 is closed
+Done
+
+Shutting down port 2...
+Closing ports...
+Port 2 is closed
+Done
+
+Shutting down port 3...
+Closing ports...
+Port 3 is closed
+Done
+
+Bye...
+testpmd rc=0
+--- dmesg faults ---
+[  120.343159] arm-smmu 5000000.iommu: FSR    = 00000402 [Format=2 TF], SID=0x17
+[  120.343164] arm-smmu 5000000.iommu: FSYNR0 = 00000011 [S1CBNDX=0 WNR PLVL=1]
+[  120.359052] arm-smmu 5000000.iommu: Unhandled context fault: fsr=0x402, iova=0xfffff040, fsynr=0x11, cbfrsynra=0x17, cb=3
+[  120.359057] arm-smmu 5000000.iommu: FSR    = 00000402 [Format=2 TF], SID=0x17
+[  120.359061] arm-smmu 5000000.iommu: FSYNR0 = 00000011 [S1CBNDX=0 WNR PLVL=1]
+--- restore ---
+restore: 99 dev, net: br-lan eth0 eth1 eth2 eth3 lo teql0 
+============ P2H END Wed Oct 21 11:39:17 GMT 2026 ============

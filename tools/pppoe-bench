@@ -1,0 +1,152 @@
+#!/bin/sh
+# =====================================================================
+#  pppoe-bench v1.0 —— LX2160A(XC310) 单板 PPPoE 跑分工具（被测端）
+#  功能: 会话建立计时 / TCP 单流·多流·上下行 / UDP 参考 / CPU 占用采样
+#        / 可选 raw-IP 基线对比 / 综合跑分 / JSON 报告
+#  依赖: pppd + pppoe.so(内核插件) + iperf3（板载已有，零新增软件）
+#  用法: pppoe-bench [-i 网卡] [-s 对端iperf地址] [-r raw基线地址]
+#                     [-u 账号] [-w 密码] [-t 秒数] [-T TCP并发] [-q]
+#  -q   静默模式(仅输出 JSON 路径)
+# =====================================================================
+set -u
+
+IF=eth0; SRV=10.99.0.1; RAW=; USER=bench; PASS=ppp123
+T=12; P4=4; QUIET=0
+TS=$(date +%Y%m%d-%H%M%S)
+OUT=/tmp/pppoe-bench-$TS.json
+LOG=/tmp/pppoe-bench-$TS.log
+PPPD_PID=""
+
+while [ $# -gt 0 ]; do
+  case "$1" in
+    -i) IF="$2"; shift 2;; -s) SRV="$2"; shift 2;; -r) RAW="$2"; shift 2;;
+    -u) USER="$2"; shift 2;; -w) PASS="$2"; shift 2;;
+    -t) T="$2"; shift 2;; -P) P4="$2"; shift 2;; -q) QUIET=1; shift;;
+    *) echo "unknown $1"; exit 2;;
+  esac
+done
+
+say(){ [ "$QUIET" = 1 ] || echo "$@"; }
+fail(){ say "FATAL: $*"; cleanup; exit 1; }
+
+# ---------- 工具 ----------
+now_ms(){ awk "BEGIN{print $(cut -d' ' -f1 /proc/uptime)*1000}"; }
+cpu_snap(){ awk '/^cpu /{print $2+$3+$4+$6+$7+$8, $2+$3+$4+$5+$6+$7+$8+$9}' /proc/stat; }
+# 返回 busy%（区间增量）
+
+cleanup(){
+  [ -n "$PPPD_PID" ] && kill "$PPPD_PID" 2>/dev/null
+  ip link del ppp0 2>/dev/null
+  pkill -x pppd 2>/dev/null
+}
+trap 'cleanup; exit 130' INT TERM
+
+# ---------- 0 前置检查 ----------
+[ -e /usr/lib/pppd/*/pppoe.so ] || fail "缺 pppoe.so 插件"
+command -v iperf3 >/dev/null || fail "缺 iperf3"
+command -v pppd >/dev/null || fail "缺 pppd"
+
+# ---------- 1 会话建立计时 ----------
+say "== [1/5] PPPoE 会话建立 ($USER@$IF)"
+[ "$QUIET" = 1 ] || : > $LOG
+T0=$(now_ms)
+PPPOE_SO=$(ls /usr/lib/pppd/*/pppoe.so | head -1)
+pppd plugin "$PPPOE_SO" nic-$IF user "$USER" password "$PASS" noipdefault noccp unit 0 debug logfile $LOG &
+PPPD_PID=$!
+UP=0; i=0
+while [ $i -lt 150 ]; do
+  ip -4 addr show dev ppp0 2>/dev/null | grep -q "inet " && { UP=1; break; }
+  sleep 0.1; i=$((i+1))
+done
+T1=$(now_ms)
+SETUP_MS=$(awk "BEGIN{printf \"%.0f\", $T1-$T0}")
+[ "$UP" = 1 ] || fail "ppp0 未建立 (看 $LOG)"
+LIP=$(ip -4 addr show dev ppp0 | awk '/inet /{split($2,a,"/");print a[1]}' | head -1)
+MTU=$(cat /sys/class/net/ppp0/mtu)
+say "   建立耗时 ${SETUP_MS}ms  ip=$LIP mtu=$MTU"
+
+# ---------- 2 iperf 跑分核心 ----------
+# run <label> <server> <iperf3 args...>  -> 设 G_RESULT(Gbps) CPU_RESULT(%) LOSS
+G=""; CPU=""; LOSS=""
+run(){
+  local label=$1 srv=$2; shift 2
+  local c0=$(cpu_snap)
+  local out
+  out=$(iperf3 -c "$srv" -p ${PORT:-5201} "$@" 2>/dev/null | grep -E "receiver" | tail -1)
+  local c1=$(cpu_snap)
+  G=$(echo "$out" | sed -n 's/.*[[:space:]]\([0-9.]\+\)[[:space:]]\(Gbits\|Mbits\).*/\1 \2/p' | awk '{if($2=="Mbits")printf "%.3f",$1/1000; else print $1}')
+  LOSS=$(echo "$out" | sed -n 's/.*(\([0-9.]*\)%).*$/\1/p')
+  local b0t=$(echo $c0 | awk '{print $1}'); local t0t=$(echo $c0 | awk '{print $2}')
+  local b1t=$(echo $c1 | awk '{print $1}'); local t1t=$(echo $c1 | awk '{print $2}')
+  CPU=$(awk "BEGIN{dt=$t1t-$t0t; db=$b1t-$b0t; printf \"%.1f\", (dt>0)?db*100/dt:0}")
+  [ -n "$out" ] || { say "   [$label] 失败"; return 1; }
+  say "   [$label] ${G} Gbps  cpu=${CPU}%${LOSS:+ loss=${LOSS}%}"
+  eval "R_${label}_G=\$G; R_${label}_CPU=\$CPU"
+  return 0
+}
+
+say "== [2/5] PPPoE 隧道内 TCP/UDP 跑分 (对端 $SRV)"
+run PPP_TCP1_up   "$SRV" -t $T
+run PPP_TCP1_dn   "$SRV" -t $T -R
+run PPP_TCP4_up   "$SRV" -t $T -P $P4
+run PPP_TCP4_dn   "$SRV" -t $T -P $P4 -R
+UDP=$(iperf3 -c "$SRV" -t 8 -u -b 3G -l 512 2>/dev/null | grep receiver | tail -1)
+UDP_G=$(echo "$UDP" | sed -n 's/.*[[:space:]]\([0-9.]\+\)[[:space:]]\(Gbits\|Mbits\).*/\1 \2/p' | awk '{if($2=="Mbits")printf "%.3f",$1/1000; else print $1}')
+UDP_LOSS=$(echo "$UDP" | sed -n 's/.*(\([0-9.]*\)%).*$/\1/p')
+say "   [UDP512B] ${UDP_G:-?} Gbps loss=${UDP_LOSS:-?}%"
+
+# ---------- 3 raw-IP 基线对比(可选) ----------
+if [ -n "$RAW" ]; then
+  say "== [3/5] raw-IP 基线 (对端 $RAW, 经 eth0 NAT)"
+  run RAW_TCP1_up "$RAW" -t $T
+  run RAW_TCP4_up "$RAW" -t $T -P $P4
+  run RAW_TCP4_dn "$RAW" -t $T -P $P4 -R
+else
+  say "== [3/5] 跳过 raw 基线 (未给 -r)"
+fi
+
+# ---------- 4 会话重建稳定性(3次) ----------
+say "== [4/5] 断线重建 x3"
+RS=0; RN=0
+for n in 1 2 3; do
+  kill $PPPD_PID 2>/dev/null; sleep 2
+  t0=$(now_ms)
+  pppd plugin $(ls /usr/lib/pppd/*/pppoe.so | head -1) nic-$IF user "$USER" password "$PASS" noipdefault noccp unit 0 logfile $LOG &
+  PPPD_PID=$!
+  i=0; ok=0
+  while [ $i -lt 150 ]; do ip -4 addr show dev ppp0 2>/dev/null | grep -q "inet " && { ok=1; break; }; sleep 0.1; i=$((i+1)); done
+  t1=$(now_ms)
+  if [ "$ok" = 1 ]; then ms=$(awk "BEGIN{printf \"%.0f\",$t1-$t0}"); RS=$((RS+ms)); RN=$((RN+1)); say "   重连#$n ok ${ms}ms"; else say "   重连#$n 失败"; fi
+done
+REAVG=$(awk "BEGIN{if($RN>0)printf \"%.0f\",$RS/$RN; else print -1}")
+
+# ---------- 5 汇总/评分/JSON ----------
+RAWJSON=""
+if [ -n "$RAW" ]; then RAWJSON=$(printf '"tcp1_up":%s,"tcp4_up":%s,"tcp4_down":%s' "${R_RAW_TCP1_up_G:-null}" "${R_RAW_TCP4_up_G:-null}" "${R_RAW_TCP4_dn_G:-null}"); fi
+SCORE=$(awk "BEGIN{
+  up=$R_PPP_TCP1_up_G; dn=$R_PPP_TCP1_dn_G; u4=$R_PPP_TCP4_up_G; d4=$R_PPP_TCP4_dn_G;
+  m=(up<dn?up:dn); M=(u4>d4?u4:d4);
+  printf \"%.0f\", (m*0.4+M*0.6)*1000}")
+say "== [5/5] 结果汇总"
+say "   PPPoE 综合跑分: $SCORE 分 (min(单流)*0.4 + max(4流)*0.6, 单位 Gbps*1000)"
+
+cat > $OUT <<JSON
+{
+ "tool":"pppoe-bench/1.0","board":"XC310-LX2160A","ts":"$TS",
+ "iface":"$IF","user":"$USER","server":"$SRV","duration_s":$T,"parallel":$P4,
+ "session":{"setup_ms":$SETUP_MS,"mtu":$MTU,"local_ip":"$LIP","reconnect_avg_ms":$REAVG,"reconnect_ok":$RN},
+ "pppoe_gbps":{
+   "tcp1_up":$R_PPP_TCP1_up_G,"tcp1_down":$R_PPP_TCP1_dn_G,
+   "tcp4_up":$R_PPP_TCP4_up_G,"tcp4_down":$R_PPP_TCP4_dn_G,
+   "udp512_up":${UDP_G:-null}},
+ "pppoe_cpu_pct":{
+   "tcp1_up":$R_PPP_TCP1_up_CPU,"tcp1_down":$R_PPP_TCP1_dn_CPU,
+   "tcp4_up":$R_PPP_TCP4_up_CPU,"tcp4_down":$R_PPP_TCP4_dn_CPU},
+ "udp_loss_pct":${UDP_LOSS:-null},
+ "raw_baseline_gbps":{$RAWJSON},
+ "score_pppoe":$SCORE
+}
+JSON
+say "   JSON: $OUT"
+cleanup
+exit 0

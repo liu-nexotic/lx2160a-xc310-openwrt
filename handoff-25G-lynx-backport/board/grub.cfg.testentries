@@ -1,0 +1,21 @@
+serial --unit=0 --speed=115200 --word=8 --parity=no --stop=1 --rtscts=off
+terminal_input console serial; terminal_output console serial
+
+set default="0"
+set timeout="5"
+
+menuentry "OpenWrt 25gtest" {
+	search --set=root --label kernel
+	linux /efi/openwrt/vmlinux root=PARTUUID=862a6c5a-a0cc-62c0-3e65-3e2f649ddd02 rootwait  earlycon console=ttyAMA0,115200 noinitrd
+	devicetree /efi/openwrt/dtb/fsl-lx2160a-rdb-25gtest.dtb
+}
+menuentry "OpenWrt (orig-fixed10g)" {
+	search --set=root --label kernel
+	linux /efi/openwrt/vmlinux root=PARTUUID=862a6c5a-a0cc-62c0-3e65-3e2f649ddd02 rootwait  earlycon console=ttyAMA0,115200 noinitrd
+	devicetree /efi/openwrt/dtb/fsl-lx2160a-rdb.dtb
+}
+menuentry "OpenWrt (failsafe)" {
+	search --set=root --label kernel
+	linux /efi/openwrt/vmlinux failsafe=true root=PARTUUID=862a6c5a-a0cc-62c0-3e65-3e2f649ddd02 rootwait  earlycon console=ttyAMA0,115200 noinitrd
+	devicetree /efi/openwrt/dtb/fsl-lx2160a-rdb.dtb
+}

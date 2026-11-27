@@ -1,0 +1,16 @@
+--- a/drivers/net/ethernet/freescale/dpaa2/dpaa2-mac.c
++++ b/drivers/net/ethernet/freescale/dpaa2/dpaa2-mac.c
+@@ -32,6 +32,13 @@
+ 	if (dpaa2_mac_cmp_ver(mac, DPMAC_PROTOCOL_CHANGE_VER_MAJOR,
+ 			      DPMAC_PROTOCOL_CHANGE_VER_MINOR) >= 0)
+ 		mac->features |= DPAA2_MAC_FEATURE_PROTOCOL_CHANGE;
++
++	/*
++	 * XC310: MC 10.24 reports DPMAC API 4.7 (< 4.8 gate) yet supports
++	 * dpmac_set_protocol(); force it so serdes_phy is attached and the
++	 * Lynx-28G lane can switch to 25GBASE-R at runtime.
++	 */
++	mac->features |= DPAA2_MAC_FEATURE_PROTOCOL_CHANGE;
+ }
+ 
+ static int phy_mode(enum dpmac_eth_if eth_if, phy_interface_t *if_mode)

@@ -1,0 +1,26 @@
+--- a/drivers/net/pcs/pcs-lynx.c
++++ b/drivers/net/pcs/pcs-lynx.c
+@@ -45,6 +45,7 @@
+ 		return LINK_INBAND_DISABLE | LINK_INBAND_ENABLE;
+ 
+ 	case PHY_INTERFACE_MODE_10GBASER:
++	case PHY_INTERFACE_MODE_25GBASER:
+ 	case PHY_INTERFACE_MODE_2500BASEX:
+ 		return LINK_INBAND_DISABLE;
+ 
+@@ -120,6 +121,7 @@
+ 		lynx_pcs_get_state_usxgmii(lynx->mdio, state);
+ 		break;
+ 	case PHY_INTERFACE_MODE_10GBASER:
++	case PHY_INTERFACE_MODE_25GBASER:
+ 		phylink_mii_c45_pcs_get_state(lynx->mdio, state);
+ 		break;
+ 	default:
+@@ -347,6 +349,7 @@
+ 	PHY_INTERFACE_MODE_1000BASEX,
+ 	PHY_INTERFACE_MODE_2500BASEX,
+ 	PHY_INTERFACE_MODE_10GBASER,
++	PHY_INTERFACE_MODE_25GBASER,
+ 	PHY_INTERFACE_MODE_USXGMII,
+ 	PHY_INTERFACE_MODE_10G_QXGMII,
+ };

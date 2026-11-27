@@ -1,0 +1,35 @@
+[23:33:11] === NIC health monitor start (40 min) ===
+[23:33:11] carrier_changes initial: lan=2 wan=2
+[23:33:11] hwmon devices: acpitz nvme nvme nvme iwlwifi_1 coretemp 
+[23:34:11] t=60s speed lan=10000 wan=25000 carrier_chg lan=2 wan=2 rxerr=0 rx_errors:=0 rx_length_errors:=0 rx_crc_errors:=0 port.rx_crc_errors:=0 port.rx_length_errors:=0  sfp_temp= cpu=
+[23:35:12] t=120s speed lan=10000 wan=25000 carrier_chg lan=2 wan=2 rxerr=0 rx_errors:=0 rx_length_errors:=0 rx_crc_errors:=0 port.rx_crc_errors:=0 port.rx_length_errors:=0  sfp_temp= cpu=
+[23:36:12] t=180s speed lan=10000 wan=25000 carrier_chg lan=2 wan=2 rxerr=0 rx_errors:=0 rx_length_errors:=0 rx_crc_errors:=0 port.rx_crc_errors:=0 port.rx_length_errors:=0  sfp_temp= cpu=
+[23:37:12] t=240s speed lan=10000 wan=25000 carrier_chg lan=2 wan=2 rxerr=0 rx_errors:=0 rx_length_errors:=0 rx_crc_errors:=0 port.rx_crc_errors:=0 port.rx_length_errors:=0  sfp_temp= cpu=
+[23:38:13] t=300s speed lan=10000 wan=25000 carrier_chg lan=2 wan=2 rxerr=0 rx_errors:=0 rx_length_errors:=0 rx_crc_errors:=0 port.rx_crc_errors:=0 port.rx_length_errors:=0  sfp_temp= cpu=
+[23:39:13] t=360s speed lan=10000 wan=25000 carrier_chg lan=2 wan=2 rxerr=0 rx_errors:=0 rx_length_errors:=0 rx_crc_errors:=0 port.rx_crc_errors:=0 port.rx_length_errors:=0  sfp_temp= cpu=
+[23:40:13] t=420s speed lan=10000 wan=25000 carrier_chg lan=2 wan=2 rxerr=0 rx_errors:=0 rx_length_errors:=0 rx_crc_errors:=0 port.rx_crc_errors:=0 port.rx_length_errors:=0  sfp_temp= cpu=
+[23:41:14] t=480s speed lan=10000 wan=25000 carrier_chg lan=2 wan=2 rxerr=0 rx_errors:=0 rx_length_errors:=0 rx_crc_errors:=0 port.rx_crc_errors:=0 port.rx_length_errors:=0  sfp_temp= cpu=
+[23:42:14] t=540s speed lan=10000 wan=25000 carrier_chg lan=2 wan=2 rxerr=0 rx_errors:=0 rx_length_errors:=0 rx_crc_errors:=0 port.rx_crc_errors:=0 port.rx_length_errors:=0  sfp_temp= cpu=
+[23:43:14] t=600s speed lan=10000 wan=25000 carrier_chg lan=2 wan=2 rxerr=0 rx_errors:=0 rx_length_errors:=0 rx_crc_errors:=0 port.rx_crc_errors:=0 port.rx_length_errors:=0  sfp_temp= cpu=
+[23:44:15] t=660s speed lan=10000 wan=25000 carrier_chg lan=2 wan=2 rxerr=0 rx_errors:=0 rx_length_errors:=0 rx_crc_errors:=0 port.rx_crc_errors:=0 port.rx_length_errors:=0  sfp_temp= cpu=
+[23:45:15] t=720s speed lan=10000 wan=25000 carrier_chg lan=2 wan=2 rxerr=0 rx_errors:=0 rx_length_errors:=0 rx_crc_errors:=0 port.rx_crc_errors:=0 port.rx_length_errors:=0  sfp_temp= cpu=
+[23:46:15] t=780s speed lan=10000 wan=25000 carrier_chg lan=2 wan=2 rxerr=0 rx_errors:=0 rx_length_errors:=0 rx_crc_errors:=0 port.rx_crc_errors:=0 port.rx_length_errors:=0  sfp_temp= cpu=
+[23:47:16] t=840s speed lan=10000 wan=25000 carrier_chg lan=2 wan=2 rxerr=0 rx_errors:=0 rx_length_errors:=0 rx_crc_errors:=0 port.rx_crc_errors:=0 port.rx_length_errors:=0  sfp_temp= cpu=
+[23:48:16] t=900s speed lan=10000 wan=25000 carrier_chg lan=2 wan=2 rxerr=0 rx_errors:=0 rx_length_errors:=0 rx_crc_errors:=0 port.rx_crc_errors:=0 port.rx_length_errors:=0  sfp_temp= cpu=
+[23:49:16] t=960s speed lan=10000 wan=25000 carrier_chg lan=2 wan=2 rxerr=0 rx_errors:=0 rx_length_errors:=0 rx_crc_errors:=0 port.rx_crc_errors:=0 port.rx_length_errors:=0  sfp_temp= cpu=
+[23:50:17] t=1020s speed lan=10000 wan=25000 carrier_chg lan=2 wan=2 rxerr=0 rx_errors:=0 rx_length_errors:=0 rx_crc_errors:=0 port.rx_crc_errors:=0 port.rx_length_errors:=0  sfp_temp= cpu=
+[23:51:17] t=1080s speed lan=10000 wan=25000 carrier_chg lan=2 wan=2 rxerr=0 rx_errors:=0 rx_length_errors:=0 rx_crc_errors:=0 port.rx_crc_errors:=0 port.rx_length_errors:=0  sfp_temp= cpu=
+[23:52:17] t=1140s speed lan=10000 wan=25000 carrier_chg lan=2 wan=2 rxerr=0 rx_errors:=0 rx_length_errors:=0 rx_crc_errors:=0 port.rx_crc_errors:=0 port.rx_length_errors:=0  sfp_temp= cpu=
+[23:53:18] t=1200s speed lan=10000 wan=25000 carrier_chg lan=2 wan=2 rxerr=0 rx_errors:=0 rx_length_errors:=0 rx_crc_errors:=0 port.rx_crc_errors:=0 port.rx_length_errors:=0  sfp_temp= cpu=
+[23:54:18] t=1260s speed lan=10000 wan=25000 carrier_chg lan=2 wan=2 rxerr=0 rx_errors:=0 rx_length_errors:=0 rx_crc_errors:=0 port.rx_crc_errors:=0 port.rx_length_errors:=0  sfp_temp= cpu=
+[23:55:18] t=1320s speed lan=10000 wan=25000 carrier_chg lan=2 wan=2 rxerr=0 rx_errors:=0 rx_length_errors:=0 rx_crc_errors:=0 port.rx_crc_errors:=0 port.rx_length_errors:=0  sfp_temp= cpu=
+[23:56:19] t=1380s speed lan=10000 wan=25000 carrier_chg lan=2 wan=2 rxerr=0 rx_errors:=0 rx_length_errors:=0 rx_crc_errors:=0 port.rx_crc_errors:=0 port.rx_length_errors:=0  sfp_temp= cpu=
+[23:57:19] t=1440s speed lan=10000 wan=25000 carrier_chg lan=2 wan=2 rxerr=0 rx_errors:=0 rx_length_errors:=0 rx_crc_errors:=0 port.rx_crc_errors:=0 port.rx_length_errors:=0  sfp_temp= cpu=
+[23:58:19] t=1500s speed lan=10000 wan=25000 carrier_chg lan=2 wan=2 rxerr=0 rx_errors:=0 rx_length_errors:=0 rx_crc_errors:=0 port.rx_crc_errors:=0 port.rx_length_errors:=0  sfp_temp= cpu=
+[23:59:19] t=1560s speed lan=10000 wan=25000 carrier_chg lan=2 wan=2 rxerr=0 rx_errors:=0 rx_length_errors:=0 rx_crc_errors:=0 port.rx_crc_errors:=0 port.rx_length_errors:=0  sfp_temp= cpu=
+[00:00:20] t=1620s speed lan=10000 wan=25000 carrier_chg lan=2 wan=2 rxerr=0 rx_errors:=0 rx_length_errors:=0 rx_crc_errors:=0 port.rx_crc_errors:=0 port.rx_length_errors:=0  sfp_temp= cpu=
+[00:01:20] t=1680s speed lan=10000 wan=25000 carrier_chg lan=2 wan=2 rxerr=0 rx_errors:=0 rx_length_errors:=0 rx_crc_errors:=0 port.rx_crc_errors:=0 port.rx_length_errors:=0  sfp_temp= cpu=
+[00:02:20] t=1740s speed lan=10000 wan=25000 carrier_chg lan=2 wan=2 rxerr=0 rx_errors:=0 rx_length_errors:=0 rx_crc_errors:=0 port.rx_crc_errors:=0 port.rx_length_errors:=0  sfp_temp= cpu=
+[00:03:21] t=1800s speed lan=10000 wan=25000 carrier_chg lan=2 wan=2 rxerr=0 rx_errors:=0 rx_length_errors:=0 rx_crc_errors:=0 port.rx_crc_errors:=0 port.rx_length_errors:=0  sfp_temp= cpu=
+[00:04:21] t=1860s speed lan=10000 wan=25000 carrier_chg lan=2 wan=2 rxerr=0 rx_errors:=0 rx_length_errors:=0 rx_crc_errors:=0 port.rx_crc_errors:=0 port.rx_length_errors:=0  sfp_temp= cpu=
+[00:05:21] t=1920s speed lan=10000 wan=25000 carrier_chg lan=2 wan=2 rxerr=0 rx_errors:=0 rx_length_errors:=0 rx_crc_errors:=0 port.rx_crc_errors:=0 port.rx_length_errors:=0  sfp_temp= cpu=

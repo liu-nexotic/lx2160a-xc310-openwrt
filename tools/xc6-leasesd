@@ -1,0 +1,64 @@
+#!/bin/sh
+# xc6-leasesd v3: SLAAC v6 客户端 -> dhcp.host(name/hostid/mac/duid/ip6=完整地址)
+# 用途：LuCI DHCPv6 租约显示合成数据源（odhcpd 对 ip6 未知选项无副作用）
+INTERVAL=30
+while :; do
+    PFX=$(ip -6 route show 2>/dev/null | awk '/::\/64 dev eth0/{split($1,a,"::");print a[1];exit}')
+    [ -n "$PFX" ] || { sleep 10; continue; }
+
+    KN=$(uci show dhcp 2>/dev/null | grep "\.name=" | sed "s/.*='\(.*\)'/\1/" | tr '\n' '|')
+
+    ubus call dhcp ipv6leases '{}' 2>/dev/null | awk -v KN="$KN" '
+    BEGIN{RS="}"}
+    {
+      hn="";du="";ia=""
+      if (match($0, /"hostname": "[^"]*"/)) { hn=substr($0,RSTART,RLENGTH); gsub(/.*: "|"/,"",hn) }
+      if (match($0, /"duid": "[^"]*"/))     { du=substr($0,RSTART,RLENGTH); gsub(/.*: "|"/,"",du) }
+      if (match($0, /"iaid": [0-9]+/))      { ia=substr($0,RSTART,RLENGTH); gsub(/.*: /,"",ia) }
+      if (hn=="") next
+      if (index("|" KN "|", hn "|") > 0) next
+      print hn":"du":"ia
+    }' | while IFS=: read -r HN DU IA; do
+        [ -n "$HN" ] || continue
+        MAC=$(awk -v n="$HN" '$4==n{print tolower($2);exit}' /tmp/dhcp.leases 2>/dev/null)
+        [ -n "$MAC" ] || continue
+        FULL=$(ip -6 neigh show dev br-lan 2>/dev/null | grep -i "lladdr $MAC" | awk -v p="$PFX" '$1 ~ "^"p":" && $1 !~ /:101$/ {print $1; exit}')
+        [ -n "$FULL" ] || continue
+        IID=$(printf '%s' "$FULL" | awk '{n=split($0,b,":"); s=b[n]; sub(/^0+/,"",s); if(s=="")s="0"; print s}')
+        HID=$(printf '%x' "$IA" 2>/dev/null)
+        SEC=$(uci add dhcp host)
+        uci set dhcp.$SEC.name="$HN"
+        uci set dhcp.$SEC.hostid="$IID"
+        uci set dhcp.$SEC.ip6="$FULL"
+        [ -n "$DU" ] && [ -n "$HID" ] && uci add_list dhcp.$SEC.duid="$DU%$HID"
+        uci add_list dhcp.$SEC.mac="$MAC"
+        uci set dhcp.$SEC.leasetime='12h'
+        touch /tmp/.xc6-leases-changed
+        logger -t xc6-leasesd "host $HN -> $FULL registered"
+    done
+
+
+    # —— 刷新已登记 host 的 ip6/hostid（客户端换地址/临时地址场景）——
+    for sec in $(uci show dhcp 2>/dev/null | sed -n "s/\(dhcp\.@host\[[0-9]*\]\)\.name=.*/\1/p"); do
+        HN=$(uci get $sec.name 2>/dev/null)
+        OLD=$(uci get $sec.ip6 2>/dev/null)
+        MAC=$(uci get $sec.mac 2>/dev/null | tr -d "'" | head -1 | tr -d '[]')
+        [ -n "$HN" ] || continue
+        [ -n "$MAC" ] || MAC=$(awk -v n="$HN" '$4==n{print tolower($2);exit}' /tmp/dhcp.leases 2>/dev/null)
+        [ -n "$MAC" ] || continue
+        NOW=$(ip -6 neigh show dev br-lan 2>/dev/null | grep -i "lladdr $MAC" | awk -v p="$PFX" '$1 ~ "^"p":" && $1 !~ /:101$/ {print $1; exit}')
+        [ -n "$NOW" ] && [ "$NOW" != "$OLD" ] || continue
+        uci set $sec.ip6="$NOW"
+        IID2=$(printf '%s' "$NOW" | awk '{n=split($0,b,":"); s=b[n]; sub(/^0+/,"",s); print s}')
+        [ -n "$IID2" ] && uci set $sec.hostid="$IID2"
+        touch /tmp/.xc6-leases-changed
+        logger -t xc6-leasesd "host $HN refreshed -> $NOW"
+    done
+
+    if [ -e /tmp/.xc6-leases-changed ]; then
+        rm -f /tmp/.xc6-leases-changed
+        uci commit dhcp
+        /etc/init.d/odhcpd restart >/dev/null 2>&1
+    fi
+    sleep "$INTERVAL"
+done

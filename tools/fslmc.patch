@@ -1,0 +1,21 @@
+--- a/drivers/bus/fsl-mc/fsl-mc-bus.c
++++ b/drivers/bus/fsl-mc/fsl-mc-bus.c
+@@ -1041,9 +1041,13 @@ static int fsl_mc_firmware_check(struct p
+ 
+ 	mcs = gsr & FSL_MC_GSR_MCS_MASK;
+ 	if (mcs & FSL_MC_GSR_MCS_ERR_MASK) {
+-		dev_err(&pdev->dev,
+-			"fsl-mc: MC boot completed with error 0x%x\n", mcs);
+-		return -EINVAL;
++		/*
++		 * Custom/legacy DPLs may leave residual error bits set
++		 * (e.g. referencing an absent on-board PHY) while all
++		 * usable DPAA2 objects still load fine, as observed with
++		 * vendor kernels which do not check this field at all.
++		 * Warn instead of rejecting the probe.
++		 */
++		dev_warn(&pdev->dev,
++			"fsl-mc: MC boot completed with status 0x%x (continuing)\n", mcs);
+ 	}
+ 
+ 	return 0;
